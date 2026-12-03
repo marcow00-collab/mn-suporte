@@ -23,6 +23,10 @@ pub fn apply() {
         keys::OPTION_HIDE_NETWORK_SETTINGS.to_owned(),
         "Y".to_owned(),
     );
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert("hide-powered-by-me".to_owned(), "Y".to_owned());
     config::DEFAULT_LOCAL_SETTINGS
         .write()
         .unwrap()
