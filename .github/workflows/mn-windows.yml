@@ -111,6 +111,7 @@ jobs:
         run: |
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
           mv ./flutter/build/windows/x64/runner/Release ./rustdesk
+          mv ./rustdesk/rustdesk.exe ./rustdesk/MN-Suporte.exe
 
       - name: Build self-extracted executable
         shell: bash
@@ -118,7 +119,7 @@ jobs:
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/MN-Suporte.exe
           popd
           mkdir -p ./MNOutput
           mv ./target/release/rustdesk-portable-packer.exe "./MNOutput/MN-Suporte-${{ env.VERSION }}-x64.exe"
