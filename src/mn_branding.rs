@@ -1,7 +1,7 @@
 use base::config::keys;
 use hbb_common::config;
 
-const APP_NAME: &str = "MN Suporte";
+const APP_NAME: &str = "MN-Suporte";
 const RENDEZVOUS_SERVER: &str = "suporte.mninformatica.com.br";
 const RELAY_SERVER: &str = "suporte.mninformatica.com.br";
 const SERVER_KEY: &str = "r6gDmrwRIaB1TuFBRlqZbL7whxDSF7m0vay957S2llQ=";
