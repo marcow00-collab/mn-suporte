@@ -1,0 +1,25 @@
+name: MN Suporte - Publicar Windows atual
+
+on:
+  push:
+    branches: [mn-publish]
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Publish latest Windows build to release mn-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          RUN_ID=$(gh run list -R "$REPO" --workflow mn-windows.yml --branch mn-branding --status success -L 1 --json databaseId --jq '.[0].databaseId')
+          echo "Run: $RUN_ID"
+          gh run download "$RUN_ID" -R "$REPO" -n MN-Suporte-windows-x64 -D out
+          cp out/*.exe MN-Suporte-windows-x64.exe
+          gh release view mn-latest -R "$REPO" >/dev/null 2>&1 || \
+            gh release create mn-latest -R "$REPO" --target "${{ github.sha }}" --title "MN Suporte" --notes "Instaladores do MN Suporte (MN Informática). Código-fonte: este repositório (AGPL-3.0)."
+          gh release upload mn-latest MN-Suporte-windows-x64.exe -R "$REPO" --clobber

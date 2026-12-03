@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MN Suporte · Acesso remoto da MN Informática</title>
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --grafite: #2B2A2C;
+    --grafite-2: #3A3636;
+    --grafite-3: #4A4547;
+    --laranja: #FF7A1A;
+    --laranja-2: #F88C30;
+    --prata: #9A999C;
+    --texto: #ECEBEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% -10%, #3d3638 0%, var(--grafite) 55%, #201f21 100%);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 32px; }
+  header { text-align: center; margin-bottom: 36px; }
+  header img { width: 132px; height: 132px; border-radius: 50%; }
+  h1 { font-size: 2rem; margin: 16px 0 6px; letter-spacing: .2px; }
+  h1 span { color: var(--laranja); }
+  .sub { color: var(--prata); margin: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--grafite-2);
+    border: 1px solid var(--grafite-3);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 { margin: 0; font-size: 1.15rem; }
+  .card p { margin: 0; color: var(--prata); font-size: .95rem; }
+  .btn {
+    margin-top: 6px;
+    display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+    background: var(--laranja);
+    color: #1d1c1e;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 10px;
+    transition: background .15s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--laranja-2); }
+  .btn:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+  .file { font-size: .8rem; color: var(--prata); text-align: center; }
+
+  section.ajuda {
+    margin-top: 28px;
+    background: var(--grafite-2);
+    border: 1px solid var(--grafite-3);
+    border-left: 4px solid var(--laranja);
+    border-radius: 12px;
+    padding: 18px 22px;
+  }
+  section.ajuda h3 { margin: 0 0 8px; font-size: 1rem; }
+  section.ajuda ol { margin: 0; padding-left: 20px; color: #d6d5d9; }
+  section.ajuda li { margin: 4px 0; }
+  strong { color: var(--texto); }
+  footer { text-align: center; margin-top: 36px; font-size: .8rem; color: var(--prata); }
+  footer a { color: var(--prata); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="MN Informática">
+    <h1>MN <span>Suporte</span></h1>
+    <p class="sub">Acesso remoto da MN Informática. Baixe, abra e informe o ID e a senha ao técnico.</p>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Windows</h2>
+      <p>Para computadores com Windows 10 ou 11 (64 bits).</p>
+      <a class="btn" href="https://github.com/marcow00-collab/mn-suporte/releases/download/mn-latest/MN-Suporte-windows-x64.exe">Baixar para Windows</a>
+      <div class="file">MN-Suporte-windows-x64.exe</div>
+    </div>
+    <div class="card">
+      <h2>Android</h2>
+      <p>Para celulares e tablets Android.</p>
+      <a class="btn" href="https://github.com/marcow00-collab/mn-suporte/releases/download/mn-latest/MN-Suporte-android-arm64.apk">Baixar para Android</a>
+      <div class="file">MN-Suporte-android-arm64.apk</div>
+    </div>
+  </div>
+
+  <section class="ajuda">
+    <h3>Como usar no Windows</h3>
+    <ol>
+      <li>Abra o arquivo baixado.</li>
+      <li>Se aparecer <strong>"O Windows protegeu o computador"</strong>, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li>
+      <li>Informe ao técnico da MN o <strong>ID</strong> e a <strong>senha</strong> que aparecem na tela.</li>
+    </ol>
+  </section>
+
+  <section class="ajuda">
+    <h3>Como usar no Android</h3>
+    <ol>
+      <li>Abra o arquivo baixado e, se for pedido, permita <strong>instalar apps desta fonte</strong>.</li>
+      <li>Abra o MN Suporte e informe ao técnico o <strong>ID</strong> e a <strong>senha</strong>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    MN Informática · Itajaí/SC<br>
+    Baseado no RustDesk, software livre sob a licença AGPL-3.0 ·
+    <a href="https://github.com/marcow00-collab/mn-suporte">código-fonte</a>
+  </footer>
+</main>
+</body>
+</html>
